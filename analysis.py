@@ -47,3 +47,8 @@ print("normalized chol first 5:", norm_chol[:5])
 high_chol_mask = chol_arr >= 240
 print("high chol count:", np.sum(high_chol_mask))
 print("high chol mean age:", np.mean(df["age"].to_numpy(dtype=float)[high_chol_mask]))
+
+max_chol_idx = int(np.argmax(chol_arr))
+print("max chol index:", max_chol_idx, "value:", chol_arr[max_chol_idx])
+chol_labels = np.where(chol_arr >= 240, "high", "normal")
+print("chol labels first 5:", chol_labels[:5])
