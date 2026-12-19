@@ -27,3 +27,23 @@ print(top5_df[["age", "chol", "age_plus_chol_scaled"]])
 
 grouped_stats = df.groupby("target")["chol"].agg(["mean", "count"])
 print(grouped_stats)
+
+arr = df[["age", "chol", "thalach"]].to_numpy()
+print("NumPy shape:", arr.shape)
+print("NumPy dtype:", arr.dtype)
+
+chol_arr = df["chol"].to_numpy(dtype=float)
+print("chol mean:", np.mean(chol_arr))
+print("chol median:", np.median(chol_arr))
+print("chol std (ddof=0):", np.std(chol_arr, ddof=0))
+print("chol std (ddof=1):", np.std(chol_arr, ddof=1))
+print("chol min:", np.min(chol_arr))
+print("chol max:", np.max(chol_arr))
+print("chol percentiles (25, 50, 75):", np.percentile(chol_arr, [25, 50, 75]))
+
+norm_chol = (chol_arr - np.mean(chol_arr)) / np.std(chol_arr, ddof=1)
+print("normalized chol first 5:", norm_chol[:5])
+
+high_chol_mask = chol_arr >= 240
+print("high chol count:", np.sum(high_chol_mask))
+print("high chol mean age:", np.mean(df["age"].to_numpy(dtype=float)[high_chol_mask]))
