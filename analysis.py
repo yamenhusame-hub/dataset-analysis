@@ -52,3 +52,8 @@ max_chol_idx = int(np.argmax(chol_arr))
 print("max chol index:", max_chol_idx, "value:", chol_arr[max_chol_idx])
 chol_labels = np.where(chol_arr >= 240, "high", "normal")
 print("chol labels first 5:", chol_labels[:5])
+
+summary_df = df.groupby("target")["chol"].agg(["mean", "max", "count"])
+summary_df.to_csv("results/summary.csv")
+print("Saved results/summary.csv")
+print(summary_df)
