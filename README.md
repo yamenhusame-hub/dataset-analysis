@@ -7,3 +7,10 @@ The grouped summary table in `results/summary.csv` reports the mean, maximum, an
 
 Draft paragraph for review.
 Edited on GitHub
+
+## How to run
+1. Install dependencies: `pip install pandas numpy`
+2. Run the analysis script: `python analysis.py`
+
+## Limitations
+The dataset is limited to historical records from a single UCI source and lacks longitudinal follow-up.
