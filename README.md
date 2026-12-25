@@ -6,3 +6,4 @@ This project analyzes the UCI Heart Disease dataset (`data/heart_disease.csv.dat
 The grouped summary table in `results/summary.csv` reports the mean, maximum, and record count of cholesterol (`chol`) grouped by `target`. In addition, the `chol_zscore` column standardizes cholesterol values using NumPy/Pandas mean and standard deviation to highlight relative deviations.
 
 Draft paragraph for review.
+Edited on GitHub
