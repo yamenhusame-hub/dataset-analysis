@@ -61,5 +61,3 @@ print(summary_df)
 chol_series = df["chol"]
 df["chol_zscore"] = (chol_series - chol_series.mean()) / chol_series.std()
 print("chol_zscore first 5:", df["chol_zscore"].head().to_numpy())
-
-# wrong_col_test
